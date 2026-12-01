@@ -3,11 +3,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta content="Automated brain tumor classification from magnetic resonance imaging (MRI) can support accessible medical image analysis, but conventional deep learning..." name="description">
+<meta content="NanoNet achieves 92.80% accuracy and 92.97% macro F1 on BRISC 2025 with just 8,132 parameters and 10.498 MFLOPs." name="description">
 <meta content="NanoNet, Brain tumor classification, Lightweight neural networks, Model compression, Edge AI" name="keywords">
 <meta content="width=device-width, initial-scale=1" name="viewport">
   <meta content="NanoNet: Ultra-Lightweight Network for MRI Brain Tumor Classification toward Edge AI" property="og:title">
-  <meta content="Automated brain tumor classification from magnetic resonance imaging (MRI) can support accessible medical image analysis, but conventional deep learning..." property="og:description">
+  <meta content="NanoNet achieves 92.80% accuracy and 92.97% macro F1 on BRISC 2025 with just 8,132 parameters and 10.498 MFLOPs." property="og:description">
   <meta content="website" property="og:type">
   <meta content="https://ltnghia.github.io/NanoNet/static/images/fig1.jpg" property="og:image">
 <title>NanoNet: Ultra-Lightweight Network for MRI Brain Tumor Classification toward Edge AI</title>
@@ -55,9 +55,8 @@
 <div class="column has-text-centered">
 <h1 class="title is-1 publication-title">NanoNet: <br>Ultra-Lightweight Network for MRI Brain Tumor Classification toward Edge&nbsp;AI</h1>
 <div class="is-size-5 publication-authors">
-<span class="author-block">Le-Tran&nbsp;Nguyen<sup>1,2</sup>,</span>
+<span class="author-block">Tran&nbsp;Nguyen-Le<sup>1,2</sup>,</span>
 <span class="author-block">Huu-Thuan&nbsp;Huynh<sup>1,2</sup>,</span>
-<span class="author-block">Minh-Triet&nbsp;Tran<sup>1,2</sup>,</span>
 <span class="author-block">Trung-Nghia&nbsp;Le<sup>1,2*</sup></span>
 </div>
 <div class="is-size-5 publication-authors">
@@ -71,11 +70,11 @@
 <div class="column has-text-centered">
 <div class="publication-links">
 <span class="link-block">
-<a aria-disabled="true" class="external-link button is-normal is-rounded is-dark" disabled title="Coming soon">
+<a class="external-link button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2611.11071" target="_blank" rel="noopener noreferrer">
 <span class="icon">
 <i class="fas fa-file-pdf"></i>
 </span>
-<span>Paper&nbsp;(coming&nbsp;soon)</span>
+<span>Paper</span>
 </a>
 </span>
 <span class="link-block">
@@ -99,8 +98,8 @@
 <div class="container is-max-desktop">
 <div class="hero-body">
 
-<img alt="Figure 1: Overview of the NanoNet architecture." class="interpolation-image" height="634" loading="lazy" src="./static/images/fig1.jpg" width="1458">
-      <h2 class="subtitle has-text-centered">NanoNet classifies brain MRI images with 8,132&nbsp;parameters and&nbsp;0.0105&nbsp;GFLOPs.</h2>
+<img alt="Figure 1: Overview of the NanoNet architecture." class="interpolation-image" height="703" loading="lazy" src="./static/images/fig1.jpg" width="1679">
+      <h2 class="subtitle has-text-centered">NanoNet achieves 92.80%&nbsp;accuracy on BRISC&nbsp;2025 with 8,132&nbsp;parameters and 10.498&nbsp;MFLOPs.</h2>
 </div>
 </div>
 </section>
@@ -112,7 +111,10 @@
 <div class="columns is-centered has-text-centered">
 <div class="column is-four-fifths">
 <h2 class="title is-3">Abstract</h2>
-<div class="content has-text-justified"><p>Automated brain tumor classification from magnetic resonance imaging (MRI) can support accessible medical image analysis, but conventional deep learning models often exceed the resource budgets of highly constrained edge-AI platforms. We present NanoNet, an ultra-lightweight convolutional neural network designed for resource-constrained MRI classification and motivated by future edge-AI applications. Inspired by MobileNetV2, NanoNet substantially reduces network depth, channel capacity, expansion ratios, and final feature dimensionality, resulting in only five inverted residual blocks and 8,132&nbsp;parameters. We further investigate dependency-aware structured pruning, knowledge distillation, and INT8&nbsp;quantization-aware training for&nbsp;additional&nbsp;compression.</p><p>Experiments on the BRISC 2025&nbsp;benchmark show that NanoNet achieves 92.8%&nbsp;accuracy with 8,132&nbsp;parameters and 0.0105&nbsp;GFLOPs. At the same computational cost, it outperforms 70%-pruned MobileNetV2 by 2.9&nbsp;percentage points while using 58.6%&nbsp;fewer parameters. Its INT8&nbsp;TensorFlow Lite model requires only 27.7&nbsp;KB of storage, demonstrating strong potential for future&nbsp;edge-AI&nbsp;deployment.</p></div>
+<div class="content has-text-justified">
+<p>NanoNet is a convolutional neural network for four-class brain MRI classification under tight compute and storage budgets. It uses five inverted residual blocks, eight stem channels, expansion ratios of 1 or 2, and a 48-channel representation before classification. We also evaluate dependency-aware structured pruning, knowledge distillation, and INT8 quantization-aware training.</p>
+<p>On BRISC 2025, FP32 NanoNet achieves 92.80% accuracy and 92.97% macro F1 with 8,132 parameters and 10.498 MFLOPs. It scores 5.20 percentage points higher than the three-seed mean for 70%-pruned MobileNetV2 0.1×, with 60.2% fewer parameters and 9.8% lower computational cost. After INT8 conversion, NanoNet averages 89.70% accuracy and 90.22% macro F1 across three QAT seeds. An earlier TensorFlow Lite run measured 27.7 KB of model storage for the INT8 baseline.</p>
+</div>
 </div>
 </div>
 
@@ -129,8 +131,8 @@
 <div class="columns is-centered has-text-centered">
 <div class="column is-four-fifths">
 <h2 class="title is-3">Method</h2>
-<div class="content has-text-justified"><p>NanoNet adapts MobileNetV2 inverted residual blocks for a smaller architecture, using five blocks across four stages, eight initial channels, expansion ratios of 1&nbsp;or 2,&nbsp;and a 48-channel final representation. The compression pipeline then applies dependency-aware structured pruning with distillation fine-tuning, followed by INT8&nbsp;quantization-aware training.</p></div>
-<div class="content has-text-centered"><img alt="Figure 2: Overview of compression pipeline." class="interpolation-image" height="765" loading="lazy" src="./static/images/fig2.jpg" width="1773"><p class="is-size-7 has-text-grey-dark has-text-justified mt-2"><strong>Figure&nbsp;2.</strong> Overview of compression pipeline. The original NanoNet is progressively compressed through dependency-aware structured pruning, knowledge-distillation-based fine-tuning, and INT8&nbsp;quantization-aware training (QAT), producing a compact model with deployment-oriented resource&nbsp;characteristics.</p></div></div>
+<div class="content has-text-justified"><p>NanoNet adapts MobileNetV2 inverted residual blocks for a smaller architecture, using five blocks across four stages, eight initial channels, expansion ratios of 1&nbsp;or 2,&nbsp;and a 48-channel final representation. DepGraph identifies coupled channels for structured pruning. After each pruning step, the smaller model is fine-tuned using the original pretrained model as a teacher. INT8 quantization-aware training follows FP32 fine-tuning.</p></div>
+<div class="content has-text-centered"><img alt="Figure 2: Overview of compression pipeline." class="interpolation-image" height="824" loading="lazy" src="./static/images/fig2.jpg" width="1909"><p class="is-size-7 has-text-grey-dark has-text-justified mt-2"><strong>Figure&nbsp;2.</strong> Overview of compression pipeline. The original NanoNet is progressively compressed through dependency-aware structured pruning, knowledge-distillation-based fine-tuning, and INT8&nbsp;quantization-aware training (QAT), producing a compact model with deployment-oriented resource&nbsp;characteristics.</p></div></div>
 </div>
 
 
@@ -142,34 +144,97 @@
 
 <section class="section">
 <div class="container is-max-desktop">
-
-<div class="columns is-centered has-text-centered">
+<div class="columns is-centered">
 <div class="column is-four-fifths">
-<h2 class="title is-3">Quantitative Results</h2>
-
-<div class="columns"><div class="column is-8 is-offset-2"><p class="is-size-7 has-text-grey-dark has-text-justified mb-2"><strong>Table&nbsp;1.</strong> Classification performance and resource characteristics of MobileNetV2 0.1&times; and NanoNet under structured pruning and quantization-aware&nbsp;training.</p><div class="content has-text-centered"><img alt="Table 1: Classification performance and resource characteristics of MobileNetV2 0.1&times; and NanoNet under structured pruning and quantization-aware training." class="interpolation-image" height="688" loading="lazy" src="./static/images/table1.png" width="810"></div></div></div><div class="content has-text-justified"><p>The table shows the accuracy and resource trade-off across pruning levels: NanoNet baseline reaches 92.8%&nbsp;at 0.0105&nbsp;GFLOPs, compared with 89.9%&nbsp;for 70%-pruned MobileNetV2 at the same compute cost. The paper notes that further pruning NanoNet reduces accuracy, and its experiments cover the BRISC 2025&nbsp;benchmark rather than cross-dataset&nbsp;generalization.</p></div><p class="is-size-7 has-text-grey-dark has-text-justified mb-2"><strong>Table&nbsp;2.</strong> Runtime activation memory and persistent model-storage footprint of selected INT8&nbsp;models. Peak Tensor Arena represents the maximum TensorFlow Lite runtime memory required during single-batch inference, while Model Storage represents the size of the converted&nbsp;.tflite&nbsp;model.</p><div class="content has-text-centered"><img alt="Table 2: Runtime activation memory and persistent model-storage footprint of selected INT8 models. Peak Tensor Arena represents the maximum TensorFlow Lite runtime memory required during single-batch inference, while Model Storage represents the size of the converted .tflite model." class="interpolation-image" height="401" loading="lazy" src="./static/images/table2.png" width="1232"></div><div class="content has-text-justified"><p>NanoNet baseline has a 27.7&nbsp;KB model file, compared with 81.4&nbsp;KB and 103.0&nbsp;KB for the selected pruned MobileNetV2 models. Peak activation memory is higher for NanoNet at 394.6&nbsp;KB, compared with 333.4&nbsp;KB for those MobileNetV2 models; the paper notes these are resource measurements, not physical&nbsp;edge-device&nbsp;performance.</p></div></div>
+<h2 class="title is-3 has-text-centered">Experimental Results</h2>
+<div class="content has-text-justified">
+<p>BRISC 2025 contains 6,000 brain MRI images across four classes. The compression and quantization experiments use 4,000 training, 1,000 validation, and 1,000 test images. Checkpoints are selected using validation loss.</p>
+<p>Test accuracy and macro F1 are reported as mean ± sample standard deviation across seeds 42, 43, and 44. Each seed starts from the same pretrained checkpoint for its model family. The unpruned FP32 baseline evaluates the same checkpoint three times, which yields zero standard deviation.</p>
 </div>
 
-
-
-
+<div class="table-container results-table" tabindex="0" role="region" aria-label="FP32 performance and computational cost">
+<table class="table is-fullwidth is-narrow">
+  <caption>FP32 performance and computational cost</caption>
+  <thead>
+    <tr><th scope="col">Configuration</th><th scope="col">Parameters</th><th scope="col">MFLOPs</th><th scope="col">Accuracy (%)</th><th scope="col">Macro F1 (%)</th></tr>
+  </thead>
+  <tbody>
+    <tr class="model-family"><th scope="rowgroup" colspan="5">MobileNetV2 0.1×</th></tr>
+    <tr><th scope="row">Baseline</th><td>91,204</td><td>62.956</td><td>97.80 ± 0.00</td><td>97.81 ± 0.00</td></tr>
+    <tr><th scope="row">30% pruned</th><td>60,564</td><td>37.949</td><td>97.23 ± 0.76</td><td>97.42 ± 0.74</td></tr>
+    <tr><th scope="row">50% pruned</th><td>40,145</td><td>25.660</td><td>96.13 ± 0.31</td><td>96.25 ± 0.38</td></tr>
+    <tr><th scope="row">60% pruned</th><td>30,069</td><td>18.113</td><td>93.60 ± 0.20</td><td>93.78 ± 0.10</td></tr>
+    <tr><th scope="row">70% pruned</th><td>20,449</td><td>11.637</td><td>87.60 ± 2.80</td><td>87.86 ± 2.72</td></tr>
+    <tr><th scope="row">75% pruned</th><td>14,994</td><td>11.076</td><td>82.57 ± 3.57</td><td>83.08 ± 3.80</td></tr>
+    <tr><th scope="row">90% pruned</th><td>3,773</td><td>3.648</td><td>62.00 ± 7.18</td><td>60.79 ± 8.45</td></tr>
+  </tbody>
+  <tbody>
+    <tr class="model-family"><th scope="rowgroup" colspan="5">NanoNet</th></tr>
+    <tr><th scope="row">Baseline</th><td>8,132</td><td>10.498</td><td>92.80 ± 0.00</td><td>92.97 ± 0.00</td></tr>
+    <tr><th scope="row">10% pruned</th><td>7,021</td><td>7.854</td><td>89.23 ± 2.76</td><td>89.34 ± 2.72</td></tr>
+    <tr><th scope="row">25% pruned</th><td>5,280</td><td>3.604</td><td>75.67 ± 2.59</td><td>75.76 ± 2.69</td></tr>
+  </tbody>
+</table>
 </div>
-</section>
 
+<figure class="content has-text-centered mt-5">
+<img alt="FP32 test accuracy rises with computational cost for both model families. At 10.498 MFLOPs, NanoNet reaches 92.80% accuracy." src="./static/images/fig3.png" width="1280" height="720" loading="lazy">
+<figcaption class="is-size-7 has-text-grey-dark">Figure 3. Mean FP32 accuracy versus mean computational cost. Vertical bars show one sample standard deviation. The FP32 table lists the plotted values.</figcaption>
+</figure>
 
-<section class="section">
-<div class="container is-max-desktop">
-
-<div class="columns is-centered has-text-centered">
-<div class="column is-four-fifths">
-<h2 class="title is-3">Qualitative Results</h2>
-<div class="content has-text-justified"><p>On BRISC 2025,&nbsp;NanoNet reaches 92.8%&nbsp;accuracy at 0.0105&nbsp;GFLOPs; at that compute cost, 70%-pruned MobileNetV2 reaches 89.9%. The comparison shows NanoNet&rsquo;s favorable accuracy and parameter count in this low-compute range, while its accuracy drops with further pruning and its activation memory is higher than the selected&nbsp;MobileNetV2&nbsp;models.</p></div>
-<div class="content has-text-centered"><img alt="Figure 3: Accuracy-computational-cost trade-off between MobileNetV2 0.1&times; and NanoNet under different structured-pruning configurations." class="interpolation-image" height="729" loading="lazy" src="./static/images/fig3.png" width="1156"><p class="is-size-7 has-text-grey-dark has-text-justified mt-2"><strong>Figure&nbsp;3.</strong> Accuracy-computational-cost trade-off between MobileNetV2 0.1&times; and NanoNet under different structured-pruning configurations. NanoNet operates in a substantially lower computational regime and provides a competitive accuracy operating point under extreme resource&nbsp;constraints.</p></div></div>
+<div class="table-container results-table" tabindex="0" role="region" aria-label="INT8 performance after quantization-aware training">
+<table class="table is-fullwidth is-narrow">
+  <caption>INT8 performance after quantization-aware training</caption>
+  <thead>
+    <tr><th scope="col">Configuration</th><th scope="col">Accuracy (%)</th><th scope="col">Macro F1 (%)</th><th scope="col">Accuracy change (pp)</th></tr>
+  </thead>
+  <tbody>
+    <tr class="model-family"><th scope="rowgroup" colspan="4">MobileNetV2 0.1×</th></tr>
+    <tr><th scope="row">Baseline</th><td>97.97 ± 0.15</td><td>98.05 ± 0.18</td><td>+0.17</td></tr>
+    <tr><th scope="row">30% pruned</th><td>97.13 ± 1.00</td><td>97.28 ± 0.92</td><td>−0.10</td></tr>
+    <tr><th scope="row">50% pruned</th><td>96.20 ± 0.20</td><td>96.31 ± 0.15</td><td>+0.07</td></tr>
+    <tr><th scope="row">60% pruned</th><td>93.63 ± 0.55</td><td>93.92 ± 0.58</td><td>+0.03</td></tr>
+    <tr><th scope="row">70% pruned</th><td>87.27 ± 2.97</td><td>87.52 ± 2.96</td><td>−0.33</td></tr>
+    <tr><th scope="row">75% pruned</th><td>81.87 ± 2.85</td><td>82.27 ± 3.10</td><td>−0.70</td></tr>
+    <tr><th scope="row">90% pruned</th><td>60.53 ± 7.26</td><td>59.13 ± 8.43</td><td>−1.47</td></tr>
+  </tbody>
+  <tbody>
+    <tr class="model-family"><th scope="rowgroup" colspan="4">NanoNet</th></tr>
+    <tr><th scope="row">Baseline</th><td>89.70 ± 3.41</td><td>90.22 ± 3.27</td><td>−3.10</td></tr>
+    <tr><th scope="row">10% pruned</th><td>89.20 ± 2.36</td><td>89.47 ± 2.29</td><td>−0.03</td></tr>
+    <tr><th scope="row">25% pruned</th><td>75.70 ± 2.52</td><td>76.12 ± 2.26</td><td>+0.03</td></tr>
+  </tbody>
+</table>
 </div>
 
+<div class="content has-text-justified">
+<p>Accuracy change is measured in percentage points (pp) relative to the corresponding FP32 configuration. The converted PyTorch INT8 checkpoints were evaluated on CPU using the QNNPACK backend.</p>
+</div>
 
+<div class="table-container results-table" tabindex="0" role="region" aria-label="Earlier single-run TensorFlow Lite resource measurements">
+<table class="table is-fullwidth is-narrow">
+  <caption>Earlier single-run TensorFlow Lite resource measurements</caption>
+  <thead>
+    <tr><th scope="col">Configuration</th><th scope="col">Peak tensor arena (KB)</th><th scope="col">Model storage (KB)</th></tr>
+  </thead>
+  <tbody>
+    <tr class="model-family"><th scope="rowgroup" colspan="3">MobileNetV2 0.1×</th></tr>
+    <tr><th scope="row">70% pruned</th><td>333.4</td><td>81.4</td></tr>
+    <tr><th scope="row">60% pruned</th><td>333.4</td><td>103.0</td></tr>
+  </tbody>
+  <tbody>
+    <tr class="model-family"><th scope="rowgroup" colspan="3">NanoNet</th></tr>
+    <tr><th scope="row">Baseline</th><td>394.6</td><td>27.7</td></tr>
+    <tr><th scope="row">10% pruned</th><td>382.4</td><td>27.6</td></tr>
+  </tbody>
+</table>
+</div>
 
-
+<div class="content has-text-justified">
+<p>Peak tensor arena is the maximum TensorFlow Lite runtime memory used during single-batch inference. Model storage is the size of the converted <code>.tflite</code> file. These reference measurements come from an earlier single run. Physical edge-device measurements for latency, power, and energy remain future work.</p>
+</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -178,8 +243,9 @@
 <div class="container is-max-desktop content">
 <h2 class="title">BibTeX</h2>
 <pre><code>@misc{nguyennanonet,
-  author = {Nguyen, Le-Tran and Huynh, Huu-Thuan and Tran, Minh-Triet and Le, Trung-Nghia},
-  title  = {NanoNet: Ultra-Lightweight Network for MRI Brain Tumor Classification toward Edge AI},
+  author = {Tran, Nguyen-Le and Huynh, Huu-Thuan and Le, Trung-Nghia},
+  title  = {{NanoNet}: Ultra-Lightweight Network for {MRI} Brain Tumor Classification toward Edge {AI}},
+  year   = {2026}
 }</code></pre>
 </div>
 </section>
